@@ -9,6 +9,8 @@ ack seq 3
 - Costs / irreversible steps: none.
 - Next action for the owner: decide #42 - merge it or close it (HIGH risk, your call; the loop will not touch it).
 
+- idle: run 2026-11-28 (two-hundred-and-ninety-sixth) - no new inbox seq (store returned seq 3 = `last_seq`, nothing to ack), no `status=ready` item (`grep -cE 'status=ready' docs/BACKLOG.md` = 0; BL-1..BL-5 all `done`), no open PR needing action (`GET pulls?state=open` = 1 PR: #42, draft=false, HIGH, files include `.github/workflows/watchdog.yml` and `.github/workflows/validate.yml`, head `3717f21f103a` unchanged since 2026-10-31, `mergeable: true` / `clean`, one pr-auditor comment, nothing awaiting a reply). Gates: `validate.py` OK (33 skills / 19 sub-agents / 3 hooks), `hooks_test.sh` 180 passed, `loader_smoke.py` not run (docs-only edit). No code changed. Backlog-empty stop condition met, so this run is a stop, not new work.
+
 - idle: run 2026-11-28 (two-hundred-and-ninety-fifth) - no new inbox seq (store returned seq 3 = `last_seq`, nothing to ack), no `status=ready` item (`grep -cE 'status=ready' docs/BACKLOG.md` = 0; BL-1..BL-5 all `done`), no open PR needing action (`GET pulls?state=open` = 1 PR: #42, ready, HIGH, files include `.github/**`, head `3717f21f103a` unchanged since 2026-10-31, `mergeable: true` / `clean`, CI `validate` success, one pr-auditor comment, nothing awaiting a reply). Gates: `validate.py` OK (33 skills / 19 sub-agents / 3 hooks), `hooks_test.sh` 180 passed, `loader_smoke.py` blocked (SDK absent). No code changed. Backlog-empty stop condition met, so this run is a stop, not new work.
 
 - idle: run 2026-11-28 (two-hundred-and-ninety-fourth) - no new inbox seq (store returned seq 3 = `last_seq`, nothing to ack), no `status=ready` item (`grep -cE 'status=ready' docs/BACKLOG.md` = 0; BL-1..BL-5 all `done`), no open PR needing action (`GET pulls?state=open` = 1 PR: #42, ready, HIGH, files include `.github/**`, head `3717f21f103a` unchanged since 2026-10-31, CI `validate` success, one pr-auditor comment, nothing awaiting a reply). Gates: `validate.py` OK (33 skills / 19 sub-agents / 3 hooks), `hooks_test.sh` 180 passed, `loader_smoke.py` blocked (SDK absent). No code changed. Backlog-empty stop condition met, so this run is a stop, not new work.
@@ -40,10 +42,10 @@ Details
 - No schedule claim: a written cron is not a scheduler; sessions cannot self-schedule.
 
 Last 5 actions:
+- run two-hundred-and-ninety-sixth: no new seq, no ready item, no PR needing action; idle ledger only; #42 left for the owner.
 - run two-hundred-and-ninety-fifth: no new seq, no ready item, no PR needing action; idle ledger only; #42 left for the owner.
 - run two-hundred-and-ninety-fourth: no new seq, no ready item, no PR needing action; idle ledger only; #42 left for the owner.
 - run two-hundred-and-ninety-third: no new seq, no ready item, no PR needing action; idle ledger only; #42 left for the owner.
 - run two-hundred-and-ninety-second: no new seq, no ready item, no PR needing action; idle ledger only; #42 left for the owner.
-- run two-hundred-and-ninety-first: no new seq, no ready item, no PR needing action; idle line only; #42 left for the owner.
 
-Next: none queued (run 295). The backlog-empty stop condition is met; the loop is paused until a new `ready` item or a new inbox seq arrives. One HIGH-risk PR awaits the owner: #42 (watchdog).
+Next: none queued (run 296). The backlog-empty stop condition is met; the loop is paused until a new `ready` item or a new inbox seq arrives. One HIGH-risk PR awaits the owner: #42 (watchdog).
