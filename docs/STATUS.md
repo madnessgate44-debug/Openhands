@@ -4,10 +4,12 @@ ack seq 3
 
 **Owner brief**
 - BLOCKER: none.
-- Changed: docs/STATUS.md only. Idle line for run 297; no code changed, no new PR beyond this ledger.
-- Evidence: Verified - inbox `seq: 3` equals `last_seq: 3` (already handled, not re-acked); `grep -cE 'status=ready' docs/BACKLOG.md` = 0 (BL-1..BL-5 all `done`); `GET pulls?state=open` = 1 PR (#42, not draft, HIGH, `.github/**` protected, head `3717f21f10` unchanged since 2026-10-31, CI `validate` success, one pr-auditor comment, nothing awaiting a reply); `validate.py` OK, `hooks_test.sh` 180 passed, `loader_smoke.py` skipped (SDK absent).
+- Changed: docs/STATUS.md only. Idle line for run 298; no code changed, no new item worked.
+- Evidence: Verified - inbox `seq: 3` equals `last_seq: 3` (already handled, not re-acked); `grep -cE 'status=ready' docs/BACKLOG.md` = 0 (BL-1..BL-5 all `done`); `GET pulls?state=open` = 1 PR (#42, not draft, HIGH, `.github/**` protected, head `3717f21f10` unchanged since 2026-10-31, CI `validate` success, one pr-auditor comment, nothing awaiting a reply).
 - Costs / irreversible steps: none.
 - Next action for the owner: decide #42 - merge it or close it (HIGH risk, your call; the loop will not touch it).
+
+- idle: run 2026-11-28 (two-hundred-and-ninety-eighth) - no new inbox seq (store returned seq 3 = `last_seq`, nothing to ack), no `status=ready` item (`grep -cE 'status=ready' docs/BACKLOG.md` = 0; BL-1..BL-5 all `done`), no open PR needing action (`GET pulls?state=open` = 1 PR: #42, draft=false, HIGH, files include `.github/workflows/**` and `scripts/watchdog.py`, head `3717f21f10` unchanged since 2026-10-31, `validate` success, one pr-auditor comment, nothing awaiting a reply). No code changed. Backlog-empty stop condition met, so this run is a stop, not new work.
 
 - idle: run 2026-11-28 (two-hundred-and-ninety-seventh) - no new inbox seq (store returned seq 3 = `last_seq`, nothing to ack), no `status=ready` item (`grep -cE 'status=ready' docs/BACKLOG.md` = 0; BL-1..BL-5 all `done`), no open PR needing action (`GET pulls?state=open` = 1 PR: #42, draft=false, HIGH, files include `.github/workflows/**` and `scripts/watchdog.py`, head `3717f21f10` unchanged since 2026-10-31, `validate` success, one pr-auditor comment, nothing awaiting a reply). Gates: `validate.py` OK (33 skills / 19 sub-agents / 3 hooks), `hooks_test.sh` 180 passed, `loader_smoke.py` skipped (SDK absent). No code changed. Backlog-empty stop condition met, so this run is a stop, not new work.
 
@@ -44,10 +46,10 @@ Details
 - No schedule claim: a written cron is not a scheduler; sessions cannot self-schedule.
 
 Last 5 actions:
+- run two-hundred-and-ninety-eighth: no new seq, no ready item, no PR needing action; idle ledger only; #42 left for the owner.
 - run two-hundred-and-ninety-seventh: no new seq, no ready item, no PR needing action; idle ledger only; #42 left for the owner.
 - run two-hundred-and-ninety-sixth: no new seq, no ready item, no PR needing action; idle ledger only; #42 left for the owner.
 - run two-hundred-and-ninety-fifth: no new seq, no ready item, no PR needing action; idle ledger only; #42 left for the owner.
 - run two-hundred-and-ninety-fourth: no new seq, no ready item, no PR needing action; idle ledger only; #42 left for the owner.
-- run two-hundred-and-ninety-third: no new seq, no ready item, no PR needing action; idle ledger only; #42 left for the owner.
 
-Next: none queued (run 297). The backlog-empty stop condition is met; the loop is paused until a new `ready` item or a new inbox seq arrives. One HIGH-risk PR awaits the owner: #42 (watchdog).
+Next: none queued (run 298). The backlog-empty stop condition is met; the loop is paused until a new `ready` item or a new inbox seq arrives. One HIGH-risk PR awaits the owner: #42 (watchdog).
