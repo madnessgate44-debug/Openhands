@@ -4,13 +4,13 @@ ack seq 3
 
 **Owner brief**
 - BLOCKER: none.
-- Changed: docs/STATUS.md only. Idle line for run 299; no code changed, no new item worked.
-- Evidence: Verified - inbox `seq: 3` equals `last_seq: 3` (already handled, not re-acked); no `status=ready` item in `docs/BACKLOG.md` (BL-1..BL-5 all `done`); one open PR #42 (HIGH, `.github/**`, head `3717f21f10` unchanged since 2026-10-31), which the loop will not merge.
+- Changed: docs/STATUS.md only. Idle line for run 300; no code changed, no new item worked.
+- Evidence: Verified - inbox `seq: 3` equals `last_seq: 3` (already handled, not re-acked); no `status=ready` item in `docs/BACKLOG.md` (BL-1..BL-5 all `done`); one open PR #42 (HIGH, `.github/**`, head `3717f21f10` unchanged since 2026-10-31, `validate` success, one pr-auditor comment, nothing awaiting a reply), which the loop will not merge.
 - Costs / irreversible steps: none.
-- Next action for the owner: give the loop one job (a `ready` backlog item) or turn it off - it has now idled 299 runs in a row.
+- Next action for the owner: give the loop one job (a `ready` backlog item) or turn it off - it has now idled 300 runs in a row.
 
-- idle: run 2026-11-29 (two-hundred-and-ninety-ninth) - no new inbox seq (store returned seq 3 = `last_seq`, nothing to ack), no `status=ready` item (`grep -nE 'status=(ready|in.progress)' docs/BACKLOG.md` -> no match, exit 1; BL-1..BL-5 all `done`), no open PR needing action (`GET pulls?state=open` = 1 PR: #42, draft=false, HIGH, `.github/**` protected, head `3717f21f10` unchanged since 2026-10-31, no check-runs now on that head, one pr-auditor comment ending 2026-10-31, nothing awaiting a reply). No code changed. Backlog-empty stop condition met, so this run is a stop, not new work.
-- NOTE: this is the 299th consecutive idle run (run 1 = 2026-10-2x). The automation is spinning: each run costs a session and produces only this ledger line. Give it work (a `ready` backlog item or an inbox `task`) or turn it off.
+- idle: run 2026-11-29 (three-hundredth) - no new inbox seq (store returned seq 3 = `last_seq`, nothing to ack), no `status=ready` item (`grep -cE 'status=(ready|in.progress)' docs/BACKLOG.md` = 0, exit 1; BL-1..BL-5 all `done`), no open PR needing action (`GET pulls?state=open` = 1 PR: #42, draft=false, HIGH, 7 files including `.github/workflows/validate.yml`, `watchdog.yml`, head `3717f21f10` unchanged since 2026-10-31, check-run `validate` success, one pr-auditor comment ending 2026-10-31, nothing awaiting a reply). No code changed. Backlog-empty stop condition met, so this run is a stop, not new work.
+- NOTE: this is the 300th consecutive idle run. Each run costs a session and produces only this ledger line. Give it work (a `ready` backlog item or an inbox `task`) or turn it off.
 
 - idle: run 2026-11-28 (two-hundred-and-ninety-eighth) - no new inbox seq (store returned seq 3 = `last_seq`, nothing to ack), no `status=ready` item (`grep -cE 'status=ready' docs/BACKLOG.md` = 0; BL-1..BL-5 all `done`), no open PR needing action (`GET pulls?state=open` = 1 PR: #42, draft=false, HIGH, files include `.github/workflows/**` and `scripts/watchdog.py`, head `3717f21f10` unchanged since 2026-10-31, `validate` success, one pr-auditor comment, nothing awaiting a reply). No code changed. Backlog-empty stop condition met, so this run is a stop, not new work.
 
@@ -49,10 +49,10 @@ Details
 - No schedule claim: a written cron is not a scheduler; sessions cannot self-schedule.
 
 Last 5 actions:
+- run three-hundredth: no new seq, no ready item, no PR needing action; idle ledger only; #42 left for the owner.
 - run two-hundred-and-ninety-ninth: no new seq, no ready item, no PR needing action; idle ledger only; #42 left for the owner.
 - run two-hundred-and-ninety-eighth: no new seq, no ready item, no PR needing action; idle ledger only; #42 left for the owner.
 - run two-hundred-and-ninety-seventh: no new seq, no ready item, no PR needing action; idle ledger only; #42 left for the owner.
 - run two-hundred-and-ninety-sixth: no new seq, no ready item, no PR needing action; idle ledger only; #42 left for the owner.
-- run two-hundred-and-ninety-fifth: no new seq, no ready item, no PR needing action; idle ledger only; #42 left for the owner.
 
-Next: none queued (run 299). The backlog-empty stop condition is met for the 299th run in a row; the loop stays paused until a new `ready` item or a new inbox seq arrives. One HIGH-risk PR awaits the owner: #42 (watchdog).
+Next: none queued (run 300). The backlog-empty stop condition is met for the 300th run in a row; the loop stays paused until a new `ready` item or a new inbox seq arrives. One HIGH-risk PR awaits the owner: #42 (watchdog).
