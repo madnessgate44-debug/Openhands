@@ -4,19 +4,19 @@ ack seq 3
 
 **Owner brief**
 - BLOCKER: none.
-- Changed: this ledger PR (#333, docs/STATUS.md only) - idle line for run 308 added on top of run 307's draft, then merged. No code, no new backlog item.
-- Evidence: Verified - inbox `seq: 3` equals `last_seq: 3` (nothing new); `grep -cE 'status=(ready|in.progress)' docs/BACKLOG.md` -> 0 (BL-1..BL-5 `done`); open PRs = 2: this ledger (#333, LOW, docs-only) and #42 (HIGH, `.github/workflows/**`, head `3717f21f10` unchanged since 2026-10-31, left for the owner); `python3 scripts/validate.py` -> exit 0 (33 skills, 19 sub-agents, 3 hooks).
+- Changed: this ledger PR (docs/STATUS.md only) - idle line for run 309. No code, no new backlog item.
+- Evidence: Verified - inbox `seq: 3` equals `last_seq: 3` (nothing new); `grep -cE 'status=(ready|in.progress)' docs/BACKLOG.md` -> 0 (BL-1..BL-5 `done`); open PRs = 1: #42 only (HIGH, `.github/workflows/**`, `CLEAN`/`MERGEABLE`, `validate` SUCCESS, head `3717f21f10` unchanged since 2026-10-31, owner-only); `python3 scripts/validate.py` -> exit 0.
 - Costs / irreversible steps: none.
-- Next action for the owner: give the loop one job (a `ready` backlog item or an inbox `task`) or turn it off - it has now idled 308 runs in a row.
+- Next action for the owner: decide on #42 (merge or close) or give the loop one job - it has now idled 309 runs in a row.
 
-- idle: run three-hundred-and-eighth 2026-11-29 - no new inbox seq (store `seq: 3` = `last_seq: 3`), no `status=ready` item. The one open PR needing action was the run-307 ledger draft (#333): extended it with this line and merged it (LOW, docs-only, `validate` green). #42 (HIGH) still waits for the owner.
+- idle: run three-hundred-and-ninth 2026-11-29 - no new inbox seq (store `seq: 3` = `last_seq: 3`), no `status=ready` item, no open PR the loop may act on (#42 is HIGH, owner-only). Nothing done this run beyond this line.
 
 Last 5 actions:
+- run 309: no new seq, no ready item; idle ledger line (docs-only).
 - run 308: no new seq, no ready item; extended ledger PR #333 with this line and merged it (LOW, docs-only, `validate` green).
 - run 307: no new seq, no ready item; idle ledger PR #333 opened (draft).
 - run 306: no new seq, no ready item; merged ledger PR #332 (LOW, docs-only, `validate` green).
 - run 305: no new seq, no ready item; merged ledger PR #331 (LOW, docs-only, `validate` green).
-- run 304: no new seq, no ready item; extended and merged ledger PR #330 (LOW, docs-only, `validate` green).
 
 Next: none queued. The loop stays paused until a new `ready` item or a new inbox seq arrives. One HIGH-risk PR awaits the owner: #42 (watchdog).
 
