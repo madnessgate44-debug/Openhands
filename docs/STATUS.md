@@ -2,16 +2,19 @@ BLOCKER: none
 last_seq: 3
 ack seq 3
 
+- idle: run three-hundred-and-sixteenth 2026-11-30 - no new inbox seq (store `seq: 3` = `last_seq: 3`), no `status=ready` item, no open PR the loop may act on (#42 touches `.github/**` -> HIGH, owner-only). Nothing done this run beyond this line.
+
 **Owner brief**
 - BLOCKER: none.
-- Changed: this ledger PR (docs/STATUS.md only) - idle line for run 315. No code, no new backlog item.
+- Changed: this ledger PR (docs/STATUS.md only) - idle line for run 316. No code, no new backlog item.
 - Evidence: Verified - inbox `seq: 3` equals `last_seq: 3` (nothing new, so no second ack); `grep -cE 'status=(ready|in.progress)' docs/BACKLOG.md` -> 0 (BL-1..BL-5 `done`); open PRs = 1: #42 only (HIGH, `.github/workflows/**`, head `3717f21f10`, `validate` green on 2026-10-31, owner-only); `python3 scripts/validate.py` -> exit 0 (33 skills, 19 sub-agents, 3 hooks).
 - Costs / irreversible steps: none.
-- Next action for the owner: decide on #42 (merge or close) or give the loop one job - it has now idled 315 runs in a row.
+- Next action for the owner: decide on #42 (merge or close) or give the loop one job - it has now idled 316 runs in a row.
 
 - idle: run three-hundred-and-fifteenth 2026-11-30 - no new inbox seq (store `seq: 3` = `last_seq: 3`), no `status=ready` item, no open PR the loop may act on (#42 is HIGH, owner-only). Nothing done this run beyond this line.
 
 Last 5 actions:
+- run 316: no new seq, no ready item; idle ledger line (docs-only).
 - run 315: no new seq, no ready item; idle ledger line (docs-only).
 - run 314: no new seq, no ready item; idle ledger PR #339 merged (LOW, docs-only, `validate` green).
 - run 313: no new seq, no ready item; idle ledger PR #338 merged (LOW, docs-only, `validate` green).
