@@ -6,7 +6,7 @@ marketplace with `auto_load: true`, so every conversation picks them up.
 
 ## What is here
 
-- **33 skills** — 29 keyword-triggered, 1 always-active (owner-policy) and 3 path-triggered rules.
+- **39 skills** — 35 keyword-triggered, 1 always-active (owner-policy) and 3 path-triggered rules.
 - **19 sub-agents** — a full software company plus project-specific roles.
 - **3 lifecycle hooks** — a destructive-command guard (PreToolUse), a quality gate (Stop) and a
   backlog gate (Stop) that keeps the self-driving loop going while work remains.
@@ -17,7 +17,7 @@ marketplace with `auto_load: true`, so every conversation picks them up.
 .agents/                      # the marketplace root (repo_path = ".agents")
   .plugin/marketplace.json    # marketplace manifest: declares one plugin
   plugin.json                 # Agent Plugins 1.0.0 manifest (the plugin itself)
-  skills/<name>/SKILL.md      # 29 keyword-triggered skills (AgentSkills format)
+  skills/<name>/SKILL.md      # 35 keyword-triggered skills (AgentSkills format)
   skills/<name>.md            # 3 path-triggered rules (frontmatter `paths:`)
   dev.openhands/
     agents/<name>.md          # 19 sub-agents
@@ -42,7 +42,7 @@ them under `dev.openhands/`. Removing the plugin declaration silently drops 19 a
 
 | Component | Count | Loads because |
 | - | - | - |
-| Skills | 29 | `skills/<name>/SKILL.md`, keyword `triggers:` |
+| Skills | 35 | `skills/<name>/SKILL.md`, keyword `triggers:` |
 | Always-active | 1 | `skills/<name>/SKILL.md`, no `triggers:` (owner-policy) |
 | Path rules | 3 | `skills/<name>.md`, `paths:` globs |
 | Sub-agents | 19 | plugin → `dev.openhands/agents/*.md` |
@@ -169,3 +169,7 @@ Loaded from a fresh clone with `openhands-sdk` 1.58.2:
 marketplace: openhands-account | plugins: ['account-library']
 skills 34 agents 19 hooks ['post_tool_use', 'pre_tool_use', 'session_end', 'session_start', 'stop', 'user_prompt_submit']
 ```
+
+## Imported community skills
+
+Six skills copied from free, open-source packs and given `triggers:`: `systematic-debugging`, `test-driven-development`, `verification-before-completion`, `writing-plans` (obra/superpowers, MIT), `caveman` (JuliusBrussee/caveman, Apache-2.0/MIT), `copywriting` (coreyhaines31/marketingskills, MIT). Sources, commits and licenses: Blind-sniper- repo, `chatgpt-home/imported-skills/README.md`. Where an imported skill conflicts with `owner-policy`, `owner-policy` wins.
