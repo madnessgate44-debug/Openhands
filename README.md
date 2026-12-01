@@ -6,7 +6,7 @@ marketplace with `auto_load: true`, so every conversation picks them up.
 
 ## What is here
 
-- **33 skills** — 29 keyword-triggered, 1 always-active (owner-policy) and 3 path-triggered rules.
+- **113 skills** — 109 keyword-triggered, 1 always-active (owner-policy) and 3 path-triggered rules.
 - **19 sub-agents** — a full software company plus project-specific roles.
 - **3 lifecycle hooks** — a destructive-command guard (PreToolUse), a quality gate (Stop) and a
   backlog gate (Stop) that keeps the self-driving loop going while work remains.
@@ -17,7 +17,7 @@ marketplace with `auto_load: true`, so every conversation picks them up.
 .agents/                      # the marketplace root (repo_path = ".agents")
   .plugin/marketplace.json    # marketplace manifest: declares one plugin
   plugin.json                 # Agent Plugins 1.0.0 manifest (the plugin itself)
-  skills/<name>/SKILL.md      # 29 keyword-triggered skills (AgentSkills format)
+  skills/<name>/SKILL.md      # 109 keyword-triggered skills (AgentSkills format)
   skills/<name>.md            # 3 path-triggered rules (frontmatter `paths:`)
   dev.openhands/
     agents/<name>.md          # 19 sub-agents
@@ -42,7 +42,7 @@ them under `dev.openhands/`. Removing the plugin declaration silently drops 19 a
 
 | Component | Count | Loads because |
 | - | - | - |
-| Skills | 29 | `skills/<name>/SKILL.md`, keyword `triggers:` |
+| Skills | 109 | `skills/<name>/SKILL.md`, keyword `triggers:` |
 | Always-active | 1 | `skills/<name>/SKILL.md`, no `triggers:` (owner-policy) |
 | Path rules | 3 | `skills/<name>.md`, `paths:` globs |
 | Sub-agents | 19 | plugin → `dev.openhands/agents/*.md` |
@@ -169,3 +169,9 @@ Loaded from a fresh clone with `openhands-sdk` 1.58.2:
 marketplace: openhands-account | plugins: ['account-library']
 skills 34 agents 19 hooks ['post_tool_use', 'pre_tool_use', 'session_end', 'session_start', 'stop', 'user_prompt_submit']
 ```
+
+## Imported community skills
+
+80 skills copied from free, open-source packs (MIT or Apache-2.0) and given `triggers:` (multi-word skills trigger on their phrase or `/name`; single-word ones only on `/name`). The first six: `systematic-debugging`, `test-driven-development`, `verification-before-completion`, `writing-plans` (obra/superpowers, MIT), `caveman` (JuliusBrussee/caveman, Apache-2.0/MIT), `copywriting` (coreyhaines31/marketingskills, MIT). Sources, commits and licenses: Blind-sniper- repo, `chatgpt-home/imported-skills/README.md`. Where an imported skill conflicts with `owner-policy`, `owner-policy` wins.
+
+Batch 2 adds 74 more, all MIT: 24 from mattpocock/skills (@e4bb5d9) and 50 from wshobson/agents (@c96b5f6). Each SKILL.md body is copied unmodified and is under the 3000-word limit (largest under 2.8k words), so nothing was condensed. Only the frontmatter was rewritten to add `triggers:`. Reference files, scripts and hooks next to the originals were not imported. Skills with shell-execution patterns were left out. The full list is in `.agents/skills/` (each file carries a source comment). Nothing here executes code; the skills are instructions.
