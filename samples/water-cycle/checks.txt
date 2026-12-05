@@ -1,0 +1,120 @@
+# Water-cycle lesson checks — 2026-12-05T15:35:37Z
+
+## gate.mjs
+QUALITY GATE   film "watercycle"   adapter "html-player"
+a single self-contained HTML file that plays the film in any browser, offline
+ready: playwright-core@1.63.0, playwright default, headless: /home/openhands/.cache/ms-playwright/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell
+
+1. DETERMINISM  the same frame, drawn two different ways, is the same frame
+----------------------------------------------------------
+  PASS  12 sampled frames hash-identical across 1 page and 3 pages, forward vs reversed   12/12  frames 0..889
+  PASS  the synthesized audio is identical across sessions   1708800 samples @ 48000 Hz
+
+2. CONTRACT  the art core cannot reach a clock, the network or a file
+----------------------------------------------------------
+  PASS  no forbidden call in 298 art-core modules   Math.random, Date, performance.now, ctx.filter, network, image/font loads: none
+  PASS  all randomness is rng(seed): 281 seeded call sites   no seed derived from a clock or Math.random
+
+3. DEAD AIR  something visibly moves in every second
+----------------------------------------------------------
+  PASS  MP4 frame count matches film   890/890
+  PASS  no unexplained identical consecutive frames   none
+  PASS  no 13-frame window under 0.5% changed   none
+        890 frames measured; median 2.99%  min 1.37%
+
+4. ARTIFACT  what this adapter delivers
+----------------------------------------------------------
+        /workspace/watercycle/dist/watercycle.html  (1467 KB, self-contained HTML player)
+  PASS  no http(s) reference of any kind   0 found (XML namespace names excepted)
+  PASS  no external element (img, audio, video, link)   0 found
+  PASS  no web font   0 found
+  PASS  no embedded binary outside the asset manifest   0 found
+  PASS  no network call in the bundle   0 found
+  PASS  the asset manifest is empty   {}
+  PASS  exposes window.FILM so any host can drive it
+  PASS  any score is synthesized in the page, never loaded
+
+5. 3D CHECKS  grips held, nothing through anything (three-core/checks3d)
+----------------------------------------------------------
+  ----  a 2D film   3D checks not applicable
+
+==========================================================
+GATE: PASS   15/15 checks, 298 modules scanned
+
+## framecheck.mjs --zones warn
+FRAMECHECK   watercycle   720x1280, 890 frames
+  FLAG  text "علوم · الصف الخامس · دورة الماء" sits in the top band on 890 frame(s): 0, 1, 2, 3, 4, 5, 6, 7 ...
+  FLAG  text "الشمس بتسخّن مية " sits in the bottom band on 78 frame(s): 0, 1, 2, 3, 4, 5, 6, 7 ...
+  FLAG  text "البحر" sits in the bottom band on 78 frame(s): 0, 1, 2, 3, 4, 5, 6, 7 ...
+  FLAG  text "بحر" sits in the bottom band on 564 frame(s): 15, 16, 17, 18, 19, 20, 21, 22 ...
+  FLAG  text "المية بتتحوّل " sits in the bottom band on 86 frame(s): 78, 79, 80, 81, 82, 83, 84, 85 ...
+  FLAG  text "بخار" sits in the bottom band on 86 frame(s): 78, 79, 80, 81, 82, 83, 84, 85 ...
+  FLAG  text " خفيف" sits in the bottom band on 86 frame(s): 78, 79, 80, 81, 82, 83, 84, 85 ...
+  FLAG  text "زي الإيد " sits in the bottom band on 76 frame(s): 164, 165, 166, 167, 168, 169, 170, 171 ...
+  FLAG  text "المبلولة" sits in the bottom band on 76 frame(s): 164, 165, 166, 167, 168, 169, 170, 171 ...
+  FLAG  text " في الهوا" sits in the bottom band on 76 frame(s): 164, 165, 166, 167, 168, 169, 170, 171 ...
+  FLAG  text "البخار " sits in the bottom band on 89 frame(s): 240, 241, 242, 243, 244, 245, 246, 247 ...
+  FLAG  text "يبرد" sits in the bottom band on 89 frame(s): 240, 241, 242, 243, 244, 245, 246, 247 ...
+  FLAG  text " ويتحوّل نقط" sits in the bottom band on 89 frame(s): 240, 241, 242, 243, 244, 245, 246, 247 ...
+  FLAG  text "النقط بتبني " sits in the bottom band on 73 frame(s): 329, 330, 331, 332, 333, 334, 335, 336 ...
+  FLAG  text "سحابة" sits in the bottom band on 73 frame(s): 329, 330, 331, 332, 333, 334, 335, 336 ...
+  FLAG  text "السحابة تتقل وينزل " sits in the bottom band on 90 frame(s): 402, 403, 404, 405, 406, 407, 408, 409 ...
+  FLAG  text "مطر" sits in the bottom band on 90 frame(s): 402, 403, 404, 405, 406, 407, 408, 409 ...
+  FLAG  text "المطر يرجع للنهر والبحر" sits in the bottom band on 85 frame(s): 492, 493, 494, 495, 496, 497, 498, 499 ...
+  FLAG  text "دي " sits in the bottom band on 56 frame(s): 577, 578, 579, 580, 581, 582, 583, 584 ...
+  FLAG  text "دورة" sits in the bottom band on 56 frame(s): 577, 578, 579, 580, 581, 582, 583, 584 ...
+  FLAG  text " الماء" sits in the bottom band on 56 frame(s): 577, 578, 579, 580, 581, 582, 583, 584 ...
+  FLAG  text "فكّر الأول" sits in the bottom band on 130 frame(s): 633, 634, 635, 636, 637, 638, 639, 640 ...
+  FLAG  text "الشمس" sits in the bottom band on 127 frame(s): 763, 764, 765, 766, 767, 768, 769, 770 ...
+  FLAG  text " هي اللي بتبدأ الدورة كلها" sits in the bottom band on 127 frame(s): 763, 764, 765, 766, 767, 768, 769, 770 ...
+  READING-TIME: PASS   27 cue(s) (27 drawn, the rest meta.captions), each at least max(0.7 s, 0.3 s per word); 3 exit step(s)
+  READING-FLOOR: text needs at least 17.6 s of the film's 35.6 s; text stays up 166.5 s beyond its reading time in all (cut length from there, or from moves, never from reading)
+  SAFE-ZONES:   FLAG   24 text(s) inside the top 14%, bottom 25% or right 14% of the frame
+  LAYOUT:       PASS   density, gaps, stacks, overlaps; LAST SECOND PASS; END CARD none reported; HEADS none reported
+FRAMECHECK: PASS   no text or box cut by the edge; reading time PASS; layout clean; safe zones FLAGGED (24 text(s))
+
+## verify-export.mjs
+VERIFY-EXPORT   film "watercycle"   file /workspace/watercycle/out/water-cycle-lesson.mp4
+
+1. CONTAINER  the file is the film's size, length and duration
+----------------------------------------------------------
+  PASS  pixel size 720x1280   expected 720x1280 (h264, yuv420p)
+  PASS  decoded frame count is 890   the film is 890
+  PASS  duration 35.600 s   expected 35.600 s +/- 0.090 (container rounding)
+
+1b. SOUND  the score is in the file, as long as the picture, and audible
+----------------------------------------------------------
+  PASS  one audio stream (aac, 48000 Hz, 2 ch)
+  PASS  audio duration 35.600 s   picture is 35.600 s +/- 0.140 (AAC priming)
+  PASS  audio peak -4.6 dBFS   audible (> -40 dBFS) and not clipped past 0
+
+1c. SYNC  the delivered sound sits on the picture's frames
+----------------------------------------------------------
+  ----  QUIET 52-87: pause between spoken sentences   a declared silence
+  ----  QUIET 138-173: pause between spoken sentences   a declared silence
+  ----  QUIET 213-249: pause between spoken sentences   a declared silence
+  ----  QUIET 302-337: pause between spoken sentences   a declared silence
+  ----  QUIET 375-411: pause between spoken sentences   a declared silence
+  ----  QUIET 464-500: pause between spoken sentences   a declared silence
+  ----  QUIET 550-585: pause between spoken sentences   a declared silence
+  ----  QUIET 605-642: pause between spoken sentences   a declared silence
+  ----  QUIET 686-704: pause between spoken sentences   a declared silence
+  ----  QUIET 736-772: pause between spoken sentences   a declared silence
+  ----  QUIET 829-890: the last sentence ends; the answer card is held to be read   a declared silence
+  PASS  the sound has a finished shape (starts 0.2 s, longest hole 1.1 s, dead air at the end 2.2 s)   sound from the start, no hole over 0.25 s, the last sound within 0.5 s of the end
+  ----  no sync markers in meta.sync   checking three points of the mix instead (a launch template film names its presses and its impact)
+  PASS  frame 223 25 % in: decoded vs master -0.00 ms   limit 1 ms (correlation 0.998)
+  PASS  frame 445 50 % in: decoded vs master +0.00 ms   limit 1 ms (correlation 1.000)
+  PASS  frame 668 75 % in: decoded vs master +0.00 ms   limit 1 ms (correlation 1.000)
+
+1d. PEAK  the true peak of the file as delivered (after the encode)
+----------------------------------------------------------
+  ----  true peak after the encode -4.60 dBTP   integrated -18.6 LUFS
+
+2. FIRST FRAME  what the audience's first instant actually looks like
+----------------------------------------------------------
+  ----  frame 0 is not blank   luma spread 56.1, 31.7% of pixels within 6 levels of 34
+  ----  no --first-frame given   decoded first frame averages #3b3f50; nothing asserted (a transparent or non-uniform first frame has no single right colour)
+
+==========================================================
+VERIFY-EXPORT: PASS   10/10 checks
