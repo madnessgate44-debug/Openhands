@@ -1,0 +1,72 @@
+# water-cycle-v2 checks — 2026-12-05T16:12:45Z
+
+## gate.mjs
+QUALITY GATE   film "watercycle2"   adapter "html-player"
+a single self-contained HTML file that plays the film in any browser, offline
+ready: playwright-core@1.63.0, playwright default, headless: /home/openhands/.cache/ms-playwright/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell
+
+1. DETERMINISM  the same frame, drawn two different ways, is the same frame
+----------------------------------------------------------
+  PASS  12 sampled frames hash-identical across 1 page and 3 pages, forward vs reversed   12/12  frames 0..1136
+  ----  no score in this piece   audio check not applicable
+
+2. CONTRACT  the art core cannot reach a clock, the network or a file
+----------------------------------------------------------
+  PASS  no forbidden call in 298 art-core modules   Math.random, Date, performance.now, ctx.filter, network, image/font loads: none
+  PASS  all randomness is rng(seed): 283 seeded call sites   no seed derived from a clock or Math.random
+
+3. DEAD AIR  something visibly moves in every second
+----------------------------------------------------------
+  PASS  MP4 frame count matches film   1137/1137
+        HOLD 843-1010: beat 8 think hold: the question card is composited later
+        HOLD 1122-1137: hold the final frame
+  PASS  no unexplained identical consecutive frames   none
+  PASS  no 30-frame window under 0.02% changed   none
+        1137 frames measured; median 0.41%  min 0.00%
+
+4. ARTIFACT  what this adapter delivers
+----------------------------------------------------------
+        /workspace/watercycle/dist/watercycle2.html  (32 KB, self-contained HTML player)
+  PASS  no http(s) reference of any kind   0 found (XML namespace names excepted)
+  PASS  no external element (img, audio, video, link)   0 found
+  PASS  no web font   0 found
+  PASS  no embedded binary outside the asset manifest   0 found
+  PASS  no network call in the bundle   0 found
+  PASS  the asset manifest is empty   {}
+  PASS  exposes window.FILM so any host can drive it
+  PASS  any score is synthesized in the page, never loaded
+
+5. 3D CHECKS  grips held, nothing through anything (three-core/checks3d)
+----------------------------------------------------------
+  ----  a 2D film   3D checks not applicable
+
+==========================================================
+GATE: PASS   14/14 checks, 298 modules scanned
+
+## framecheck.mjs --zones warn
+FRAMECHECK   watercycle2   720x1280, 1137 frames
+  READING-TIME: NONE   no text was drawn on any of the 1137 frames checked
+  SAFE-ZONES:   PASS   no text in the top 14%, bottom 25% or right 14% of the frame
+  LAYOUT:       PASS   density, gaps, stacks, overlaps; LAST SECOND PASS; END CARD none reported; HEADS none reported
+FRAMECHECK: PASS   no text or box cut by the edge; reading time NONE; layout clean; safe zones PASS
+
+## verify-export.mjs
+VERIFY-EXPORT   film "watercycle2"   file /workspace/watercycle/out/watercycle2.mp4
+
+1. CONTAINER  the file is the film's size, length and duration
+----------------------------------------------------------
+  PASS  pixel size 720x1280   expected 720x1280 (h264, yuv420p)
+  PASS  decoded frame count is 1137   the film is 1137
+  PASS  duration 37.900 s   expected 37.900 s +/- 0.083 (container rounding)
+
+1b. SOUND  the score is in the file, as long as the picture, and audible
+----------------------------------------------------------
+  PASS  no audio stream (the film has no score)
+
+2. FIRST FRAME  what the audience's first instant actually looks like
+----------------------------------------------------------
+  ----  frame 0 is not blank   luma spread 16.1, 81.6% of pixels within 6 levels of 22
+  ----  no --first-frame given   decoded first frame averages #141d36; nothing asserted (a transparent or non-uniform first frame has no single right colour)
+
+==========================================================
+VERIFY-EXPORT: PASS   4/4 checks
